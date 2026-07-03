@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LA + San Juan Capistrano 行程指南</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Noto Sans TC", sans-serif;
+      background: #f5f3ee;
+      color: #2d2a26;
+      line-height: 1.65;
+    }
+
+    /* ── Header ── */
+    header {
+      background: linear-gradient(150deg, #1a1a2e 0%, #0f3460 100%);
+      color: #fff;
+      padding: 52px 28px 44px;
+      text-align: center;
+    }
+    header .eyebrow {
+      font-size: 11px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      opacity: .5;
+      margin-bottom: 10px;
+    }
+    header h1 { font-size: 28px; font-weight: 800; line-height: 1.2; margin-bottom: 10px; }
+    header p { font-size: 14px; opacity: .7; max-width: 420px; margin: 0 auto; }
+    .badge-row { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-top: 20px; }
+    .badge {
+      background: rgba(255,255,255,.12);
+      border: 1px solid rgba(255,255,255,.18);
+      border-radius: 20px;
+      padding: 4px 12px;
+      font-size: 11px;
+      color: #fff;
+    }
+
+    /* ── Layout ── */
+    .container { max-width: 780px; margin: 0 auto; padding: 0 16px 60px; }
+
+    /* ── Section headers ── */
+    .section-header {
+      display: flex; align-items: center; gap: 12px;
+      margin: 44px 0 18px;
+    }
+    .section-icon {
+      width: 40px; height: 40px; border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px; flex-shrink: 0;
+    }
+    .icon-warm   { background: #fff3e0; }
+    .icon-purple { background: #f3e5f5; }
+    .section-title h2 { font-size: 18px; font-weight: 700; }
+    .section-title span { font-size: 12px; color: #888; }
+
+    /* ── Card ── */
+    .card {
+      background: #fff;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 1px 6px rgba(0,0,0,.07);
+      border: 1px solid #ece8e0;
+      margin-bottom: 20px;
+    }
+
+    /* Photo area */
+    .card-photo {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      display: block;
+      background: #e8e4dc; /* fallback */
+    }
+    .card-photo-placeholder {
+      width: 100%;
+      height: 200px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 40px;
+    }
+    .card-photo-placeholder span {
+      font-size: 12px;
+      color: rgba(255,255,255,.7);
+      font-weight: 500;
+    }
+
+    /* Card body */
+    .card-body { padding: 18px 18px 16px; }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+    .card-name { font-size: 17px; font-weight: 700; }
+    .card-type { font-size: 12px; color: #999; margin-top: 2px; }
+    .card-badges { display: flex; gap: 6px; flex-wrap: wrap; flex-shrink: 0; }
+
+    .rating {
+      background: #fff8e1; border: 1px solid #ffe082;
+      border-radius: 8px; padding: 3px 8px;
+      font-size: 11px; font-weight: 600; color: #e07b00;
+      white-space: nowrap;
+    }
+    .time-badge {
+      background: #f0ede8; border-radius: 8px;
+      padding: 3px 8px; font-size: 11px; color: #666;
+      white-space: nowrap;
+    }
+
+    .card-desc { font-size: 13.5px; color: #555; margin-bottom: 12px; }
+
+    /* Must order */
+    .must-order {
+      background: #fff8f0;
+      border-left: 3px solid #e07b39;
+      border-radius: 0 8px 8px 0;
+      padding: 9px 12px; margin-bottom: 10px;
+    }
+    .must-order .label {
+      font-size: 10px; font-weight: 700;
+      letter-spacing: 1px; color: #e07b39;
+      text-transform: uppercase; margin-bottom: 3px;
+    }
+    .must-order p { font-size: 12.5px; color: #5a3020; }
+
+    /* Tip */
+    .tip-box {
+      background: #f0f6ff;
+      border-left: 3px solid #4a9eda;
+      border-radius: 0 8px 8px 0;
+      padding: 9px 12px; margin-bottom: 10px;
+    }
+    .tip-box .label {
+      font-size: 10px; font-weight: 700;
+      letter-spacing: 1px; color: #2c7ab8;
+      text-transform: uppercase; margin-bottom: 3px;
+    }
+    .tip-box p { font-size: 12.5px; color: #1a3a5c; }
+
+    /* Link row */
+    .link-row {
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid #f0ece4;
+    }
+    .link-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11.5px;
+      text-decoration: none;
+      border-radius: 20px;
+      padding: 5px 12px;
+      font-weight: 500;
+      transition: opacity .15s;
+    }
+    .link-pill:hover { opacity: .75; }
+    .pill-yelp   { background: #fff0f0; color: #c41200; border: 1px solid #ffc9c4; }
+    .pill-ig     { background: #fff0fc; color: #a0186a; border: 1px solid #f7c0e8; }
+    .pill-maps   { background: #f0f6ff; color: #1a65c0; border: 1px solid #c0d8f4; }
+
+    /* Parking callout */
+    .parking-callout {
+      background: #e8f5e9; border: 1px solid #a5d6a7;
+      border-radius: 12px; padding: 14px 16px;
+      margin-bottom: 20px; display: flex; gap: 12px; align-items: flex-start;
+    }
+    .parking-callout .icon { font-size: 22px; }
+    .parking-callout .text { font-size: 13px; color: #2e7d32; }
+    .parking-callout .text strong { display: block; font-size: 14px; margin-bottom: 3px; }
+
+    /* Divider */
+    .divider { border: none; border-top: 2px dashed #e0d8cc; margin: 36px 0; }
+
+    /* Quick-ref table */
+    .quick-ref {
+      background: #fff; border-radius: 14px;
+      border: 1px solid #ece8e0; overflow: hidden;
+      margin-top: 44px;
+    }
+    .quick-ref h3 { background: #2d2a26; color: #fff; padding: 13px 18px; font-size: 14px; }
+    table { width: 100%; border-collapse: collapse; }
+    th {
+      background: #f7f5f0; font-size: 11px; color: #888;
+      text-transform: uppercase; letter-spacing: 1px;
+      padding: 9px 14px; text-align: left; border-bottom: 1px solid #ece8e0;
+    }
+    td { padding: 10px 14px; font-size: 12.5px; border-bottom: 1px solid #f2ede4; vertical-align: top; }
+    tr:last-child td { border-bottom: none; }
+    td:first-child { font-weight: 600; }
+    td a { color: #4a9eda; text-decoration: none; margin-right: 8px; }
+    td a:hover { text-decoration: underline; }
+    .cat { display: inline-block; border-radius: 4px; padding: 1px 6px; font-size: 10px; font-weight: 600; }
+    .cat-food  { background: #fff3e0; color: #e65100; }
+    .cat-sight { background: #e3f2fd; color: #1565c0; }
+    .cat-shop  { background: #f3e5f5; color: #6a1b9a; }
+    .cat-cafe  { background: #e8f5e9; color: #2e7d32; }
+
+    footer { text-align: center; padding: 20px; font-size: 11px; color: #bbb; }
+
+    /* Placeholder gradients */
+    .grad-marketplace { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+    .grad-jokbal      { background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); }
+    .grad-americana   { background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); }
+    .grad-mongolian   { background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%); }
+    .grad-mochi       { background: linear-gradient(135deg, #fa709a 0%, #fee140 100%); }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="eyebrow">朋友私藏行程</div>
+  <h1>San Juan Capistrano × LA 精選路線</h1>
+  <p>根據在地人 Iris 親身推薦整理，含停車攻略、必點菜單與私房小撇步。</p>
+  <div class="badge-row">
+    <span class="badge">🗓 可拆 2 日遊</span>
+    <span class="badge">🚗 需要開車</span>
+    <span class="badge">🍽 美食導向</span>
+    <span class="badge">⭐ 多個 4.5+ 高分</span>
+  </div>
+</header>
+
+<div class="container">
+
+  <!-- ══════════════════════════════════════════
+       ROUTE A · SAN JUAN CAPISTRANO
+  ══════════════════════════════════════════ -->
+  <div class="section-header">
+    <div class="section-icon icon-warm">🌵</div>
+    <div class="section-title">
+      <h2>路線 A · San Juan Capistrano 一日遊</h2>
+      <span>Orange County 小鎮 — 建議早上出發，約 1 小時車程</span>
+    </div>
+  </div>
+
+  <div class="parking-callout">
+    <div class="icon">🅿️</div>
+    <div class="text">
+      <strong>先搞定停車！免費停車場</strong>
+      停在 Verdugo Street 附近的免費公共停車場。注意標誌：限 4 小時、需停在畫線格內。
+    </div>
+  </div>
+
+  <!-- Stop 1 -->
+  <div class="card">
+    <img class="card-photo"
+      src="https://media-cdn.tripadvisor.com/media/photo-s/15/26/04/49/photo1jpg.jpg"
+      alt="Hidden House Coffee 戶外座位"
+      onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+    <div class="card-photo-placeholder" style="display:none; background:linear-gradient(135deg,#a18cd1,#fbc2eb);">
+      ☕ <span>Hidden House Coffee</span>
+    </div>
+    <div class="card-body">
+      <div class="card-top">
+        <div>
+          <div class="card-name">Hidden House Coffee</div>
+          <div class="card-type">咖啡廳 · Los Rios 街區</div>
+        </div>
+        <div class="card-badges">
+          <span class="rating">⭐ 4.6</span>
+          <span class="time-badge">9:00 am · ~45 分</span>
+        </div>
+      </div>
+      <p class="card-desc">小鎮氣氛絕佳，所有咖啡豆現場手工烘焙，配上每天新鮮出爐的甜點。戶外座位寬闊舒服，是醒腦開始一天的好地方。</p>
+      <div class="link-row">
+        <a class="link-pill pill-yelp" href="https://www.yelp.com/biz/hidden-house-coffee-san-juan-capistrano" target="_blank">🍴 Yelp 評價</a>
+        <a class="link-pill pill-ig" href="https://www.instagram.com/hiddenhousecoffee/" target="_blank">📸 @hiddenhousecoffee</a>
+        <a class="link-pill pill-maps" href="https://maps.google.com/maps?q=Hidden+House+Coffee+San+Juan+Capistrano" target="_blank">📍 地圖</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Stop 2 -->
+  <div class="card">
+    <img class="card-photo"
+      src="https://images.squarespace-cdn.com/content/v1/5ea87a5af8b4bd18db0c330e/3439ffec-63ac-4b74-a424-e3623b91445f/_DSC1129.JPG"
+      alt="Mayfield Beef Kabob"
+      onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+    <div class="card-photo-placeholder" style="display:none; background:linear-gradient(135deg,#f6d365,#fda085);">
+      🥙 <span>Mayfield</span>
+    </div>
+    <div class="card-body">
+      <div class="card-top">
+        <div>
+          <div class="card-name">Mayfield</div>
+          <div class="card-type">地中海早午餐 · 31761 Camino Capistrano</div>
+        </div>
+        <div class="card-badges">
+          <span class="rating">⭐ 4.5</span>
+          <span class="time-badge">10:00 am · ~80 分</span>
+        </div>
+      </div>
+      <p class="card-desc">Iris 特強推的早午餐。加州料理 × 地中海中東風味，菜色設計成分享制，氣氛輕鬆又有質感。</p>
+      <div class="must-order">
+        <div class="label">🔥 必點</div>
+        <p><strong>Rip and Dip 全套 $28</strong> — 6 種醬 + 4 片 challah 麵包（Hummus、Baba Ghanoush、Muhammara 等）<br/>
+        整顆花椰菜、Beef Kabob、Shakshuka Eggs（北非蛋）</p>
+      </div>
+      <div class="tip-box">
+        <div class="label">💡 提醒</div>
+        <p>建議提前訂位。Iris 說她以前會「特別跑去吃 dips」，足見這個多值得。</p>
+      </div>
+      <div class="link-row">
+        <a class="link-pill pill-yelp" href="https://www.yelp.com/biz/mayfield-san-juan-capistrano" target="_blank">🍴 Yelp 評價</a>
+        <a class="link-pill pill-ig" href="https://www.instagram.com/mayfield.oc/" target="_blank">📸 @mayfield.oc</a>
+        <a class="link-pill pill-maps" href="https://maps.google.com/maps?q=Mayfield+San+Juan+Capistrano" target="_blank">📍 地圖</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Stop 3 -->
+  <div class="card">
+    <img class="card-photo"
+      src="https://www.missionsjc.com/wp-content/uploads/2021/05/msjc-tickets.jpg"
+      alt="Mission San Juan Capistrano"
+      onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+    <div class="card-photo-placeholder" style="display:none; background:linear-gradient(135deg,#89c4f4,#5e72eb);">
+      ⛪ <span>Mission San Juan Capistrano</span>
+    </div>
+    <div class="card-body">
+      <div class="card-top">
+        <div>
+          <div class="card-name">Mission San Juan Capistrano</div>
+          <div class="card-type">歷史教堂遺址 · 博物館 · 花園</div>
+        </div>
+        <div class="card-badges">
+          <span class="rating">⭐ 4.8</span>
+          <span class="time-badge">12:00 pm · ~90 分</span>
+        </div>
+      </div>
+      <p class="card-desc">SJC 最有名的地標。教堂廢墟是亮點——落成僅六年就被 1812 年大地震摧毀。花園非常美麗，非常值得慢慢逛。</p>
+      <div class="tip-box">
+        <div class="label">💡 入場資訊</div>
+        <p>需要買票入場。成人 $18，週二至週日 9AM–5PM。可在官網預購。</p>
+      </div>
+      <div class="link-row">
+        <a class="link-pill pill-yelp" href="https://www.yelp.com/biz/mission-san-juan-capistrano-san-juan-capistrano-2" target="_blank">🍴 Yelp 評價</a>
+        <a class="link-pill pill-ig" href="https://www.instagram.com/missionsanjuancapistrano/" target="_blank">📸 @missionsanjuancapistrano</a>
+        <a class="link-pill pill-maps" href="https://maps.google.com/maps?q=Mission+San+Juan+Capistrano" target="_blank">📍 地圖</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Stop 4 -->
+  <div class="card">
+    <div class="card-photo-placeholder grad-marketplace">
+      🛍 <span>River Street Marketplace</span>
+    </div>
+    <div class="card-body">
+      <div class="card-top">
+        <div>
+          <div class="card-name">River Street Marketplace</div>
+          <div class="card-type">新型態商場 · 31896 Paseo Adelanto</div>
+        </div>
+        <div class="card-badges">
+          <span class="rating">⭐ 4.4</span>
+          <span class="time-badge">2:00 pm · ~40 分</span>
+        </div>
+      </div>
+      <p class="card-desc">2024 年新開幕的複合型商場，農舍建築風格，各種精品店和餐廳。逛逛、借廁所、吹吹風都很適合。</p>
+      <div class="tip-box">
+        <div class="label">💡 彩蛋</div>
+        <p>停車場裡有一叢超大仙人掌，是開發時特地保留的！旁邊可以合照，比人還高。</p>
+      </div>
+      <div class="link-row">
+        <a class="link-pill pill-yelp" href="https://www.yelp.com/biz/river-street-marketplace-san-juan-capistrano" target="_blank">🍴 Yelp 評價</a>
+        <a class="link-pill pill-ig" href="https://www.instagram.com/riverstreet_sjc/" target="_blank">📸 @riverstreet_sjc</a>
+        <a class="link-pill pill-maps" href="https://maps.google.com/maps?q=River+Street+Marketplace+San+Juan+Capistrano" target="_blank">📍 地圖</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Stop 5 -->
+  <div class="card">
+    <img class="card-photo"
+      src="https://media-cdn.tripadvisor.com/media/photo-s/1c/29/d8/1a/img-20201011-213142-largejpg.jpg"
+      alt="Heritage Barbecue BBQ 拼盤"
+      onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+    <div class="card-photo-placeholder" style="display:none; background:linear-gradient(135deg,#c94b4b,#4b134f);">
+      🔥 <span>Heritage Barbecue</span>
+    </div>
+    <div class="card-body">
+      <div class="card-top">
+        <div>
+          <div class="card-name">Heritage Barbecue</div>
+          <div class="card-type">美式 BBQ · 選配晚餐</div>
+        </div>
+        <div class="card-badges">
+          <span class="rating">⭐ 4.4</span>
+          <span class="time-badge">5:30 pm · ~90 分</span>
+        </div>
+      </div>
+      <p class="card-desc">得過多個獎項的煙燻 BBQ 餐廳，曾入選 @latimes 101 Best Restaurants 和 Michelin Bib Gourmand。道地德州風格，以實木現場燻烤。</p>
+      <div class="tip-box">
+        <div class="label">⚠️ 重要提醒</div>
+        <p>非常熱門、排隊人多。售完即止，建議盡早去或查看是否可預訂。停車位在 31921 Los Rios St 附近。</p>
+      </div>
+      <div class="link-row">
+        <a class="link-pill pill-yelp" href="https://www.yelp.com/biz/heritage-barbecue-san-juan-capistrano" target="_blank">🍴 Yelp 評價</a>
+        <a class="link-pill pill-ig" href="https://www.instagram.com/heritagebarbecue/" target="_blank">📸 @heritagebarbecue</a>
+        <a class="link-pill pill-maps" href="https://maps.google.com/maps?q=Heritage+Barbecue+San+Juan+Capistrano" target="_blank">📍 地圖</a>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider" />
+
+  <!-- ══════════════════════════════════════════
+       ROUTE B · LA ASIAN FOOD
+  ══════════════════════════════════════════ -->
+  <div class="section-header">
+    <div class="section-icon icon-purple">🍖</div>
+    <div class="section-title">
+      <h2>路線 B · LA 亞洲美食一日</h2>
+      <span>Koreatown → Glendale → Monterey Park — 可單獨安排一天</span>
+    </div>
+  </div>
+
+  <!-- Stop 6 -->
+  <div class="card">
+    <img class="card-photo"
+      src="https://media-cdn.tripadvisor.com/media/daodao/photo-s/0f/10/f0/a4/photo1jpg.jpg"
+      alt="Chunju Han-il Kwan 韓式小菜"
+      onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+    <div class="card-photo-placeholder" style="display:none; background:linear-gradient(135deg,#f7971e,#ffd200);">
+      🥢 <span>Chunju Han-il Kwan</span>
+    </div>
+    <div class="card-body">
+      <div class="card-top">
+        <div>
+          <div class="card-name">Chunju Han-il Kwan（全州韓一館）</div>
+          <div class="card-type">韓式家常菜 · Koreatown W 6th St</div>
+        </div>
+        <div class="card-badges">
+          <span class="rating">⭐ 4.3</span>
+          <span class="time-badge">午餐 · ~75 分</span>
+        </div>
+      </div>
+      <p class="card-desc">Iris 的 Ktown 寶藏餐廳，KTown 歷史最久的老店之一。屬於韓式家常菜，小菜多到滿桌，性價比高。</p>
+      <div class="must-order">
+        <div class="label">🔥 必點</div>
+        <p>Bossam（水煮五花肉包菜）、煎餅（파전）—非常下飯</p>
+      </div>
+      <div class="link-row">
+        <a class="link-pill pill-yelp" href="https://www.yelp.com/biz/chunju-han-il-kwan-los-angeles" target="_blank">🍴 Yelp 評價</a>
+        <a class="link-pill pill-ig" href="https://www.instagram.com/chunjuhanilkwan/" target="_blank">📸 @chunjuhanilkwan</a>
+        <a class="link-pill pill-maps" href="https://maps.google.com/maps?q=Chunju+Han-Il+Kwan+Los+Angeles" target="_blank">📍 地圖</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Stop 7 -->
+  <div class="card">
+    <div class="card-photo-placeholder grad-jokbal">
+      🐷 <span>LA Jangchung Jokbal</span>
+    </div>
+    <div class="card-body">
+      <div class="card-top">
+        <div>
+          <div class="card-name">LA Jangchung Jokbal（장충 족발집）</div>
+          <div class="card-type">韓式豬腳 · Koreatown Olympic Blvd</div>
+        </div>
+        <div class="card-badges">
+          <span class="rating">⭐ 4.0</span>
+          <span class="time-badge">晚餐選項</span>
+        </div>
+      </div>
+      <p class="card-desc">主打豬腳（족발）和 Bossam，是韓式家常味的另一面——口味更豐厚，適合晚餐。</p>
+      <div class="must-order">
+        <div class="label">🔥 必點</div>
+        <p>豬腳（족발）、Bossam、綠豆煎餅（녹두전）、血腸（순대）</p>
+      </div>
+      <div class="link-row">
+        <a class="link-pill pill-yelp" href="https://www.yelp.com/biz/jang-choong-dong-jokbal-los-angeles" target="_blank">🍴 Yelp 評價</a>
+        <a class="link-pill pill-ig" href="https://www.instagram.com/jangchung_jokbal/" target="_blank">📸 @jangchung_jokbal</a>
+        <a class="link-pill pill-maps" href="https://maps.google.com/maps?q=Jang+Choong+Dong+Jokbal+Los+Angeles" target="_blank">📍 地圖</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Stop 8 -->
+  <div class="card">
+    <div class="card-photo-placeholder grad-americana">
+      🛍 <span>The Americana at Brand</span>
+    </div>
+    <div class="card-body">
+      <div class="card-top">
+        <div>
+          <div class="card-name">The Americana at Brand</div>
+          <div class="card-type">大型購物中心 · Glendale</div>
+        </div>
+        <div class="card-badges">
+          <span class="rating">⭐ 4.6</span>
+          <span class="time-badge">下午逛街</span>
+        </div>
+      </div>
+      <p class="card-desc">Glendale 的知名購物中心，室內外都有，空間寬敞有設計感，適合飯後消化走走。</p>
+      <div class="tip-box">
+        <div class="label">💡 彩蛋</div>
+        <p>室外有<strong>霸王茶姬（CHAGEE）</strong>！Iris 親點，說在美國喝比台灣便宜多了。</p>
+      </div>
+      <div class="link-row">
+        <a class="link-pill pill-yelp" href="https://www.yelp.com/biz/the-americana-at-brand-glendale-5" target="_blank">🍴 Yelp 評價</a>
+        <a class="link-pill pill-ig" href="https://www.instagram.com/americanabrand/" target="_blank">📸 @americanabrand</a>
+        <a class="link-pill pill-maps" href="https://maps.google.com/maps?q=The+Americana+at+Brand+Glendale" target="_blank">📍 地圖</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Stop 9 -->
+  <div class="card">
+    <div class="card-photo-placeholder grad-mongolian">
+      🐑 <span>Mongolian Home Made Pie</span>
+    </div>
+    <div class="card-body">
+      <div class="card-top">
+        <div>
+          <div class="card-name">Mongolian Home Made Pie（蒙古餡餅）</div>
+          <div class="card-type">蒙古料理 · Monterey Park</div>
+        </div>
+        <div class="card-badges">
+          <span class="rating">⭐ 4.9</span>
+          <span class="time-badge">晚餐 · ~90 分</span>
+        </div>
+      </div>
+      <p class="card-desc">北京人和內蒙古人都推薦的餐廳，道地蒙古口味，評分極高。主打手把羊肉——豪邁吃法，肉質很嫩。</p>
+      <div class="must-order">
+        <div class="label">🔥 必點</div>
+        <p>手把羊肉</p>
+      </div>
+      <div class="tip-box">
+        <div class="label">💡 重要撇步</div>
+        <p>吃飯時就提前 20–30 分鐘<strong>在網路上預訂 NUO MOCHI 麻糬</strong>，因為現場手工製作要等很久！</p>
+      </div>
+      <div class="link-row">
+        <a class="link-pill pill-yelp" href="https://www.yelp.com/biz/mongolian-pie-monterey-park" target="_blank">🍴 Yelp 評價</a>
+        <a class="link-pill pill-maps" href="https://maps.google.com/maps?q=Mongolian+Home+Made+Pie+Monterey+Park" target="_blank">📍 地圖</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Stop 10 -->
+  <div class="card">
+    <div class="card-photo-placeholder grad-mochi">
+      🍡 <span>NUO MOCHI</span>
+    </div>
+    <div class="card-body">
+      <div class="card-top">
+        <div>
+          <div class="card-name">NUO MOCHI</div>
+          <div class="card-type">手工麻糬甜點 · 141 N Atlantic Blvd, Monterey Park</div>
+        </div>
+        <div class="card-badges">
+          <span class="rating">⭐ 3.7</span>
+          <span class="time-badge">飯後甜點</span>
+        </div>
+      </div>
+      <p class="card-desc">評分普通但口味獨特，Iris 強力推薦。每顆麻糬有拳頭大，料超級足，現場手工製作。</p>
+      <div class="must-order">
+        <div class="label">🔥 必點</div>
+        <p>鹹蛋黃肉鬆芋泥麻糬 — 鹹甜組合，一顆有拳頭大</p>
+      </div>
+      <div class="tip-box">
+        <div class="label">⚠️ 記得</div>
+        <p>吃蒙古餐廳時就先線上預訂，現場點要等很久！</p>
+      </div>
+      <div class="link-row">
+        <a class="link-pill pill-yelp" href="https://www.yelp.com/biz/nuo-mochi-monterey-park" target="_blank">🍴 Yelp 評價</a>
+        <a class="link-pill pill-ig" href="https://www.instagram.com/nuomochi_shop/" target="_blank">📸 @nuomochi_shop</a>
+        <a class="link-pill pill-maps" href="https://maps.google.com/maps?q=NUO+MOCHI+Monterey+Park" target="_blank">📍 地圖</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Quick Reference ── -->
+  <div class="quick-ref">
+    <h3>📋 全部景點速查</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>地點</th>
+          <th>類型</th>
+          <th>評分</th>
+          <th>連結</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Hidden House Coffee</td>
+          <td><span class="cat cat-cafe">咖啡</span></td>
+          <td>⭐ 4.6</td>
+          <td>
+            <a href="https://www.yelp.com/biz/hidden-house-coffee-san-juan-capistrano" target="_blank">Yelp</a>
+            <a href="https://www.instagram.com/hiddenhousecoffee/" target="_blank">IG</a>
+          </td>
+        </tr>
+        <tr>
+          <td>Mayfield</td>
+          <td><span class="cat cat-food">餐廳</span></td>
+          <td>⭐ 4.5</td>
+          <td>
+            <a href="https://www.yelp.com/biz/mayfield-san-juan-capistrano" target="_blank">Yelp</a>
+            <a href="https://www.instagram.com/mayfield.oc/" target="_blank">IG</a>
+          </td>
+        </tr>
+        <tr>
+          <td>Mission SJC</td>
+          <td><span class="cat cat-sight">景點</span></td>
+          <td>⭐ 4.8</td>
+          <td>
+            <a href="https://www.yelp.com/biz/mission-san-juan-capistrano-san-juan-capistrano-2" target="_blank">Yelp</a>
+            <a href="https://www.instagram.com/missionsanjuancapistrano/" target="_blank">IG</a>
+          </td>
+        </tr>
+        <tr>
+          <td>River Street Marketplace</td>
+          <td><span class="cat cat-shop">購物</span></td>
+          <td>⭐ 4.4</td>
+          <td>
+            <a href="https://www.yelp.com/biz/river-street-marketplace-san-juan-capistrano" target="_blank">Yelp</a>
+            <a href="https://www.instagram.com/riverstreet_sjc/" target="_blank">IG</a>
+          </td>
+        </tr>
+        <tr>
+          <td>Heritage Barbecue</td>
+          <td><span class="cat cat-food">餐廳</span></td>
+          <td>⭐ 4.4</td>
+          <td>
+            <a href="https://www.yelp.com/biz/heritage-barbecue-san-juan-capistrano" target="_blank">Yelp</a>
+            <a href="https://www.instagram.com/heritagebarbecue/" target="_blank">IG</a>
+          </td>
+        </tr>
+        <tr>
+          <td>Chunju Han-il Kwan</td>
+          <td><span class="cat cat-food">餐廳</span></td>
+          <td>⭐ 4.3</td>
+          <td>
+            <a href="https://www.yelp.com/biz/chunju-han-il-kwan-los-angeles" target="_blank">Yelp</a>
+            <a href="https://www.instagram.com/chunjuhanilkwan/" target="_blank">IG</a>
+          </td>
+        </tr>
+        <tr>
+          <td>LA Jangchung Jokbal</td>
+          <td><span class="cat cat-food">餐廳</span></td>
+          <td>⭐ 4.0</td>
+          <td>
+            <a href="https://www.yelp.com/biz/jang-choong-dong-jokbal-los-angeles" target="_blank">Yelp</a>
+            <a href="https://www.instagram.com/jangchung_jokbal/" target="_blank">IG</a>
+          </td>
+        </tr>
+        <tr>
+          <td>The Americana at Brand</td>
+          <td><span class="cat cat-shop">購物</span></td>
+          <td>⭐ 4.6</td>
+          <td>
+            <a href="https://www.yelp.com/biz/the-americana-at-brand-glendale-5" target="_blank">Yelp</a>
+            <a href="https://www.instagram.com/americanabrand/" target="_blank">IG</a>
+          </td>
+        </tr>
+        <tr>
+          <td>Mongolian Home Made Pie</td>
+          <td><span class="cat cat-food">餐廳</span></td>
+          <td>⭐ 4.9</td>
+          <td>
+            <a href="https://www.yelp.com/biz/mongolian-pie-monterey-park" target="_blank">Yelp</a>
+          </td>
+        </tr>
+        <tr>
+          <td>NUO MOCHI</td>
+          <td><span class="cat cat-cafe">甜點</span></td>
+          <td>⭐ 3.7</td>
+          <td>
+            <a href="https://www.yelp.com/biz/nuo-mochi-monterey-park" target="_blank">Yelp</a>
+            <a href="https://www.instagram.com/nuomochi_shop/" target="_blank">IG</a>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+</div>
+
+<footer>整理自朋友 Iris 的私藏推薦 · 點擊連結查看最新照片與評價</footer>
+
+</body>
+</html>
